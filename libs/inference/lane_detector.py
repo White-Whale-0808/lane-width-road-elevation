@@ -4,8 +4,10 @@ Copied from debug/detector/clrnet_infer.py (the step-1 evaluation wrapper, left 
 and extended to return each lane's confidence. The rest of that module's notes
 apply unchanged and are kept below.
 
-Running it needs CLRNet's pure-Python dependencies, which are deliberately NOT
-project dependencies (a plain `uv sync` would also swap the CUDA torch):
+Running it needs CLRNet's pure-Python dependencies, the optional `clrnet`
+dependency group (`uv sync --frozen --group clrnet`, docs/integration.md), or
+ad hoc without touching the environment (a plain `uv sync` would also swap the
+CUDA torch):
 
     uv run --no-sync --with addict --with shapely --with yapf python ...
 

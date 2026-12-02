@@ -120,6 +120,8 @@ tests/                        單元測試（純幾何，約 2 秒，不需要�
 
 **兩個前端。** 專案一開始用的是傳統影像處理：PIDNet 道路分割 → ELSED 線段偵測 → 自己寫的車道線追蹤（`pipeline.py`、`line_segmentation.py`、`lane_segmentation.py`、`lane_fitting.py`）。後來換成 CLRNet 偵測整條車道線，抓到率明顯較高，這就是現行的 `pipeline_clrnet.py`。兩者的後半段（量寬、剖面）是同一份程式。`utils/` 底下的單張／批次 runner 目前仍走 ELSED 流程；CLRNet 流程從 `openlane_module/zerror_predict.py` 執行。
 
+**要把這個模組接進自己的系統**：看 [docs/integration.md](docs/integration.md)——安裝（不需要 ELSED）、權重設定、相機的要求、呼叫範例、輸出格式，以及什麼時候不輸出。
+
 **不在 repo 裡的東西：**
 
 | 東西 | 原因／取得 |

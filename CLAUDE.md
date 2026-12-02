@@ -24,8 +24,9 @@ meet — not the old name.
 ```bash
 # Requires Python 3.12, uses uv as package manager
 cp .env.example .env        # Machine-specific paths (CARLA wheel, OpenCV dirs)
-uv sync                     # Install dependencies
-python scripts/setup_elsed.py  # Build local patched pyelsed (ELSED C++ extension)
+python scripts/setup_elsed.py  # Prepare local patched pyelsed (ELSED C++ extension)
+uv sync --group elsed --group clrnet  # Install dependencies (compiles pyelsed)
+# CLRNet pipeline only, no ELSED: uv sync --frozen --group clrnet (docs/integration.md)
 ```
 
 PIDNet weights must be placed in `pidnet_pretrained_model/PIDNet_L_Cityscapes_test.pt`.

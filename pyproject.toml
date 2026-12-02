@@ -9,21 +9,26 @@ dependencies = [
     "numpy>=2.2.6",
     "opencv-python>=4.13.0.92",
     "pandas>=2.3.3",
-    "pyelsed",
+    "pillow>=12.1.1",
     "pyyaml>=6.0.3",
     "scikit-learn>=1.7.2",
+    "scipy>=1.17.1",
     "torch>=2.10.0",
     "torchvision>=0.25.0",
 ]
 
 [dependency-groups]
 dev = ["pytest>=8.0"]
+# CLRNet 前端（現行流程）：CLRNet 原始碼放在 repo 外（CLRNET_ROOT），它的模型程式需要這三個純 Python 套件
+clrnet = ["addict", "shapely", "yapf"]
+# 早期的 ELSED 前端才需要：先執行 python scripts/setup_elsed.py 產生 elsed_src/，再 uv sync --group elsed
+elsed = ["pyelsed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.uv.sources]
-# elsed：使用本機修補版原始碼（需先執行 python scripts/setup_elsed.py）
+# elsed（只有 --group elsed 才裝）：使用本機修補版原始碼（需先執行 python scripts/setup_elsed.py）
 pyelsed = { path = "./elsed_src" }
 # carla：機器特定 .whl，路徑因機器而異，需手動安裝（見 .env.example）
 # 安裝指令：uv pip install $CARLA_WHL_PATH
