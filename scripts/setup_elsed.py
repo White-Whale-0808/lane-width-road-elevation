@@ -72,7 +72,7 @@ def main():
     print(f"[6/6] 切換 pybind11 至 {PYBIND11_TAG} ...")
     run(["git", "-C", str(ELSED_SRC / "pybind11"), "checkout", "-f", PYBIND11_TAG])
 
-    print("\nelsed_src 設定完成！接下來執行：uv sync")
+    print("\nelsed_src 設定完成！接下來執行：uv sync --group elsed")
 
 
 if __name__ == "__main__":

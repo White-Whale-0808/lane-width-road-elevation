@@ -215,6 +215,18 @@ For CARLA data collection, additionally:
 
 ## Installation
 
+**Current pipeline only (CLRNet front end).** No ELSED, PIDNet or CARLA needed — this is what [docs/integration.md](docs/integration.md) (Chinese) walks through, including the camera requirements and the output format:
+
+```bash
+echo "CLRNET_ROOT=<CLRNet checkout>" >> .env
+uv sync --frozen --group clrnet
+uv pip install "torch==2.10.0+cu126" "torchvision==0.25.0+cu126" --index-url https://download.pytorch.org/whl/cu126
+```
+
+`--frozen` installs straight from `uv.lock`; without it uv re-validates the lock, which reads `elsed_src/` and fails when ELSED has not been prepared.
+
+**Everything, including the ELSED front end.** The steps below.
+
 **Step 1 — Copy and fill in the environment file**
 
 ```bash
@@ -234,7 +246,7 @@ CARLA_WHL_PATH=
 
 **Step 2 — Patch and prepare the ELSED C++ source**
 
-This must be done before `uv sync`, because `pyproject.toml` references the local `elsed_src/` directory as the source for `pyelsed`.
+This must be done before any `uv sync` without `--frozen`, because `pyproject.toml` references the local `elsed_src/` directory as the source for `pyelsed` (in the optional `elsed` dependency group).
 
 ```bash
 python scripts/setup_elsed.py
@@ -245,7 +257,7 @@ This script clones the ELSED repo into `elsed_src/`, pins pybind11 to v2.13.6 (r
 **Step 3 — Install all dependencies (this also compiles pyelsed)**
 
 ```bash
-uv sync
+uv sync --group elsed --group clrnet
 ```
 
 **Step 4 — Place pretrained PIDNet weights**
